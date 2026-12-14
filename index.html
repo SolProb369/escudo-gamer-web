@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escudo Gamer (LootShield) — Protege tu billetera sin dejar de jugar</title>
+  <meta
+    name="description"
+    content="Escudo Gamer traduce monedas virtuales (Robux, Diamantes, Pavos, Protogemas, FC Points y Gemas) a dinero real antes de comprar, frena compras impulsivas y protege tu presupuesto 100% en local."
+  />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #0D1021;
+      --card: #171B34;
+      --border: #262D52;
+      --ink: #F8FAFC;
+      --muted: #A3B1CC;
+      --shield: #00E5A0;
+      --cyan: #38BDF8;
+      --gold: #F5B700;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(640px circle at 18% 12%, rgba(0, 229, 160, 0.14), transparent 60%),
+        radial-gradient(640px circle at 85% 85%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 229, 160, 0.45);
+    }
+    .nav-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .nav-link:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+    }
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      background: rgba(23, 27, 52, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 24px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .logo-wrap {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 20px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--shield), var(--cyan));
+      box-shadow: 0 0 36px rgba(0, 229, 160, 0.32);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 25px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #0D1021;
+      background: linear-gradient(90deg, var(--shield), var(--cyan));
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.1;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--shield);
+      margin: 0 0 18px;
+    }
+    .lead {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      color: #0D1021;
+      background: var(--shield);
+      border-bottom: 3px solid #00a875;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .card-tag.gold { color: var(--gold); }
+    .card-tag.shield { color: var(--shield); }
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 20px 30px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--shield);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Ícono de Escudo Gamer" />
+      <span>Escudo Gamer</span>
+    </a>
+    <a class="nav-link" href="privacy-policy.html">Política de Privacidad</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Logo oficial de Escudo Gamer" />
+      </div>
+      <div class="status-badge">Próximamente en Google Play (Android)</div>
+      <h1>Escudo Gamer</h1>
+      <p class="subtitle">LootShield • Control de microtransacciones 100% local</p>
+      <p class="lead">
+        Traduce Robux, Diamantes, Pavos, Protogemas, FC Points y Gemas a tu moneda local antes de pagar,
+        frena compras impulsivas de forma entretenida y convierte cada impulso resistido en ahorro real.
+      </p>
+      <div class="actions">
+        <span class="btn-primary" aria-label="Estado de lanzamiento">🛡️ Próximamente en Google Play</span>
+        <a class="btn-secondary" href="privacy-policy.html">📄 Leer Política de Privacidad</a>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Funciones principales">
+      <article class="card">
+        <div class="card-tag">Traductor Real</div>
+        <h2>Dinero real al instante</h2>
+        <p>Convierte paquetes virtuales a tu moneda local, horas de trabajo y porcentaje de tu presupuesto mensual.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag shield">Anti-Impulso</div>
+        <h2>Pausa Escudo 10s + Bóveda 24h</h2>
+        <p>Toma un respiro antes de comprar o congela un deseo por 24 horas para decidir con la cabeza fría.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag gold">Recompensas</div>
+        <h2>Cuponera VIP de 12 Sellos</h2>
+        <p>Suma rachas, desbloquea logros y canjea días VIP gratis cada vez que proteges tu billetera.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag">Privacidad Total</div>
+        <h2>100% Local Offline-First</h2>
+        <p>Tu presupuesto, historial y bloqueo por PIN se guardan únicamente en tu dispositivo, sin cuentas obligatorias.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Escudo Gamer (LootShield) • <code>com.escudogamer.app</code> •
+      <a href="privacy-policy.html">Política de Privacidad</a>
+    </p>
+  </footer>
+</body>
+</html>
